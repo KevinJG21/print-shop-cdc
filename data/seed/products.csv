@@ -1,0 +1,37 @@
+sku,product_name,category,material,list_price,filament_grams,print_minutes,launch_day
+TOY-DRG-L,Articulated dragon (large),Toys,PLA,34.00,180,600,0
+TOY-DRG-S,Articulated dragon (small),Toys,PLA,14.00,45,170,0
+TOY-OCT-01,Flexi octopus,Toys,PLA,12.00,40,130,0
+TOY-AXO-01,Flexi axolotl,Toys,PLA,11.00,32,110,0
+TOY-GER-01,Fidget gear cube,Toys,PLA,9.50,28,95,0
+TBL-DTW-01,Castle dice tower,Tabletop,PLA,38.00,310,900,0
+TBL-MIN-05,Fantasy miniature set (5),Tabletop,Resin,29.00,35,240,0
+TBL-TIL-10,Modular dungeon tiles (10),Tabletop,PLA,24.00,260,780,0
+TBL-DCK-01,Card deck box,Tabletop,PLA,15.00,70,210,0
+DEC-PLN-S,Geometric planter (small),Home decor,PLA,16.00,85,240,0
+DEC-PLN-L,Geometric planter (large),Home decor,PETG,32.00,240,620,0
+DEC-VAS-01,Spiral vase,Home decor,PLA,22.00,110,300,0
+DEC-LMP-01,Moon lamp shade,Home decor,PLA,42.00,160,720,0
+GFT-LIT-01,Custom photo lithophane,Gifts,PLA,28.00,60,330,0
+GFT-KEY-01,Custom name keychain,Gifts,PLA,6.00,8,25,0
+GFT-KEY-05,Custom name keychain (5 pack),Gifts,PLA,22.00,40,110,0
+GFT-SGN-01,Custom desk name sign,Gifts,PLA,18.00,65,190,0
+GFT-CUT-01,Custom cookie cutter,Gifts,PLA,8.00,15,45,0
+FUN-PHN-01,Adjustable phone stand,Functional,PETG,14.00,60,170,0
+FUN-CBL-08,Cable organizer clips (8),Functional,TPU,9.00,20,70,0
+FUN-HDP-01,Under-desk headphone hanger,Functional,PETG,13.00,55,150,0
+FUN-KNB-01,Replacement appliance knob,Functional,PETG,11.00,12,40,0
+FUN-HKS-10,Pegboard hooks (10),Functional,PETG,15.00,75,200,0
+FUN-SDC-01,SD card holder,Functional,PLA,7.00,18,55,0
+CSP-HLM-01,Sci-fi helmet (raw print),Cosplay,PLA,95.00,900,2400,0
+CSP-SWD-01,Fantasy sword prop,Cosplay,PLA,65.00,520,1500,0
+CSP-MSK-01,Half mask,Cosplay,PLA,35.00,140,420,0
+PET-TAG-01,Custom pet tag,Pets,PLA,7.50,6,20,0
+FUN-CTR-02,Controller wall mount (pair),Functional,PLA,16.00,70,180,90
+PET-BWL-01,Raised pet bowl stand,Pets,PETG,26.00,220,540,150
+EDU-HRT-01,Anatomy model (heart),Education,PLA,30.00,150,480,240
+CSP-ARM-02,Bracer armor (pair),Cosplay,PETG,48.00,260,760,300
+EDU-GLB-01,Topographic globe,Education,PLA,45.00,230,820,420
+DEC-CLK-01,Gear wall clock,Home decor,PETG,55.00,340,1100,520
+FUN-GSK-01,Custom TPU gasket,Functional,TPU,10.00,10,35,600
+TOY-DRG-C,Crystal dragon (translucent),Toys,PETG,38.00,190,640,640

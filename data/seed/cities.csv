@@ -1,0 +1,48 @@
+city,state,weight
+New York,NY,30
+Brooklyn,NY,12
+Buffalo,NY,3
+Jersey City,NJ,6
+Newark,NJ,5
+Edison,NJ,4
+Matawan,NJ,2
+Princeton,NJ,2
+Philadelphia,PA,10
+Pittsburgh,PA,4
+Boston,MA,8
+Worcester,MA,2
+Providence,RI,2
+Hartford,CT,2
+Baltimore,MD,4
+Washington,DC,5
+Richmond,VA,3
+Raleigh,NC,4
+Charlotte,NC,5
+Atlanta,GA,7
+Orlando,FL,5
+Tampa,FL,4
+Miami,FL,6
+Nashville,TN,4
+Columbus,OH,5
+Cleveland,OH,3
+Detroit,MI,4
+Chicago,IL,16
+Minneapolis,MN,4
+Milwaukee,WI,3
+St. Louis,MO,3
+Kansas City,MO,3
+Dallas,TX,10
+Houston,TX,12
+Austin,TX,8
+San Antonio,TX,6
+Denver,CO,6
+Phoenix,AZ,8
+Salt Lake City,UT,3
+Las Vegas,NV,4
+Los Angeles,CA,20
+San Diego,CA,8
+San Jose,CA,6
+San Francisco,CA,7
+Sacramento,CA,4
+Portland,OR,5
+Seattle,WA,8
