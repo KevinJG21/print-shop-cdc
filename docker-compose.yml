@@ -1,0 +1,46 @@
+# Local stack: one SQL Server (source + warehouse databases) and Airflow.
+#   docker compose up -d sqlserver        # just the database
+#   docker compose up -d                  # database + Airflow on http://localhost:8080
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64            # no ARM image; runs under Rosetta on Apple Silicon
+    container_name: shop-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?set SQL_PASSWORD in .env}
+      MSSQL_AGENT_ENABLED: "true"    # CDC capture runs as a SQL Agent job
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  airflow:
+    build: ./airflow
+    container_name: shop-airflow
+    command: standalone
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"   # local only: no login page
+      PYTHONPATH: /opt/airflow/project
+      # Airflow connections as JSON env vars; the DAG reads these, never a hardcoded password
+      AIRFLOW_CONN_SHOP_SOURCE: '{"conn_type": "mssql", "host": "sqlserver", "port": 1433, "login": "sa", "password": "${SQL_PASSWORD}", "schema": "printshop"}'
+      AIRFLOW_CONN_SHOP_DW: '{"conn_type": "mssql", "host": "sqlserver", "port": 1433, "login": "sa", "password": "${SQL_PASSWORD}", "schema": "shop_dw"}'
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/opt/airflow/project
+
+volumes:
+  mssql-data:
