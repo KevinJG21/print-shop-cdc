@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # A real SQL Server for the integration tests. The password only exists inside this
+    # throwaway CI container.
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: CiOnly_Passw0rd_2026
+          MSSQL_AGENT_ENABLED: "true"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P CiOnly_Passw0rd_2026 -Q 'SELECT 1' -b -o /dev/null"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+          --health-start-period 20s
+
+    env:
+      SQL_HOST: localhost
+      SQL_PORT: "1433"
+      SQL_USER: sa
+      SQL_PASSWORD: CiOnly_Passw0rd_2026
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest tests/unit -v
+
+      - name: Integration tests (SQL Server + CDC)
+        run: pytest tests/integration -v
+
+  dag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the Airflow image
+        run: docker build -t print-shop-airflow ./airflow
+
+      - name: DAG parses without import errors
+        run: >-
+          docker run --rm -v "$PWD:/opt/airflow/project"
+          -e PYTHONPATH=/opt/airflow/project -e AIRFLOW__CORE__LOAD_EXAMPLES=false
+          print-shop-airflow python /opt/airflow/project/scripts/check_dag.py
